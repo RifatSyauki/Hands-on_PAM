@@ -20,14 +20,8 @@ suspend fun calculateTotalPrice(prices: List<Int>): Int {
 fun main() = runBlocking {
     val prices = listOf(15000, 25000, 10000)
 
-    // TODO 1: Jalankan writeAccessLog("Checkout dimulai") dengan launch
-    //         (kita tidak butuh return value-nya).
-
-    // TODO 2: Jalankan calculateTotalPrice(prices) dengan async, simpan
-    //         Deferred<Int>-nya ke sebuah variabel.
-
-    // TODO 3: Ambil hasil total dari Deferred tersebut dengan await(),
-    //         lalu cetak "Total belanja: Rp<total>".
-
-    // Kode kamu di sini...
+    launch { writeAccessLog("Checkout dimulai") }
+    val totalDeferred = async { calculateTotalPrice(prices) }
+    val total = totalDeferred.await()
+    println("Total belanja: Rp$total")
 }
