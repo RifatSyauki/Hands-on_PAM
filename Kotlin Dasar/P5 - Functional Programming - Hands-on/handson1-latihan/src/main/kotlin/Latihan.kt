@@ -5,8 +5,7 @@
 // (tambah, kurang, kali) tanpa mengubah signature-nya.
 
 fun calculate(a: Int, b: Int, operation: (Int, Int) -> Int): Int {
-    // TODO 1: Panggil `operation` dengan a dan b, lalu kembalikan hasilnya
-    TODO("Belum diimplementasikan")
+    return operation(a, b)
 }
 
 fun main() {
@@ -17,5 +16,6 @@ fun main() {
     val tambah = calculate(10, 4) { x, y -> x + y }
     println("Tambah: $tambah")
 
-    // Lengkapi pemanggilan untuk kurang dan kali di bawah ini...
+    println("Kurang: ${calculate(10, 4) { x, y -> x - y }}")
+    println("Kali: ${calculate(10, 4) { x, y -> x * y }}")
 }
