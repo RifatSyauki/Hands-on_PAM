@@ -15,10 +15,7 @@
 
 // TODO 1: Tambahkan modifier `inline` pada fungsi ini
 // TODO 2: Ubah <T> menjadi <reified T> agar T bisa dipakai di `is` check
-fun <T> isType(value: Any): Boolean {
-    // TODO 3: Ganti baris di bawah dengan: return value is T
-    TODO("Lengkapi implementasi isType()")
-}
+inline fun <reified T> isType(value: Any): Boolean = value is T
 
 fun main() {
     println(isType<String>("Hello"))   // harus mencetak: true
