@@ -8,12 +8,9 @@ import kotlin.reflect.full.memberProperties
 data class Mahasiswa(val nim: String, val nama: String, val ipk: Double)
 
 fun printFields(obj: Any) {
-    // TODO 1: Ambil KClass dari obj (gunakan obj::class)
-    // TODO 2: Iterasi memberProperties dari KClass tersebut
-    // TODO 3: Untuk setiap property, panggil property.getter.call(obj)
-    //         untuk mendapatkan nilainya, lalu cetak "namaProperty = nilai"
-
-    // Kode kamu di sini...
+    obj::class.memberProperties.forEach { property ->
+        println("${property.name} = ${property.getter.call(obj)}")
+    }
 }
 
 fun main() {
