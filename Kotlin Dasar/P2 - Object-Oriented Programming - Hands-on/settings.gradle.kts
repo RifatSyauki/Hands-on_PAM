@@ -1,10 +1,5 @@
 rootProject.name = "kotlin-dasar-p2-oop"
 
-include(
-    "handson1-latihan",
-    "handson1-solusi",
-    "handson2-latihan",
-    "handson2-solusi",
-    "handson3-latihan",
-    "handson3-solusi"
-)
+listOf("handson1-latihan", "handson2-latihan", "handson3-latihan")
+    .filter { file(it).isDirectory }
+    .forEach { include(it) }
