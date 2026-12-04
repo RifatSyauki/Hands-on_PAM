@@ -22,8 +22,8 @@ import com.itera.pam.p1.getPlatformName
 fun Handson3Screen() {
     Card(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Nama: Nama Mahasiswa")
-            Text("NIM: NIM")
+            Text("Nama: M. Rif'at Syauki")
+            Text("NIM: 124140138")
             Row {
                 Text("Platform: ")
                 Text(getPlatformName())
