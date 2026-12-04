@@ -18,11 +18,11 @@ fun main() = runBlocking {
     // TODO: Gunakan operator flow untuk:
     // 1. Filter suhu > 30°C saja
     // 2. Transform (map) menjadi string warning, contoh:
-    //    "⚠️ WARNING: Suhu tinggi terdeteksi: 35°C"
+    //    "WARNING: Suhu tinggi terdeteksi: 35°C"
     // 3. Tampilkan setiap warning dengan collect
 
     temperatureSensor()
         .filter { it > 30 }
-        .map { temp -> "⚠️ WARNING: Suhu tinggi terdeteksi: ${temp}°C" }
+        .map { temp -> "WARNING: Suhu tinggi terdeteksi: ${temp}°C" }
         .collect { warning -> println(warning) }
 }
